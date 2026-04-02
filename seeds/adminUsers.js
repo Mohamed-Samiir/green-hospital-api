@@ -6,66 +6,23 @@ const { User } = require('../models/user');
 // Admin users seed data
 const adminUsers = [
     {
-        name: "أحمد محمد الإداري",
-        email: "admin@test.com",
+        name: "حسن صبري",
+        email: "hassan@admin.com",
         password: "password123",
         isAdmin: true,
         isActive: true
     },
     {
-        name: "فاطمة علي المدير",
-        email: "admin2@test.com", 
+        name: "محمد سمير",
+        email: "samir@owner.com",
         password: "password123",
         isAdmin: true,
         isActive: true
     },
-    {
-        name: "محمد سامر الرئيس",
-        email: "admin3@test.com",
-        password: "password123", 
-        isAdmin: true,
-        isActive: true
-    },
-    {
-        name: "نور الدين المشرف",
-        email: "supervisor@test.com",
-        password: "password123",
-        isAdmin: true,
-        isActive: true
-    },
-    {
-        name: "ليلى أحمد المسؤول",
-        email: "manager@test.com",
-        password: "password123",
-        isAdmin: true,
-        isActive: true
-    }
 ];
 
 // Regular users for testing (non-admin)
-const regularUsers = [
-    {
-        name: "سارة محمد المستخدم",
-        email: "user1@test.com",
-        password: "password123",
-        isAdmin: false,
-        isActive: true
-    },
-    {
-        name: "خالد أحمد الموظف",
-        email: "user2@test.com",
-        password: "password123",
-        isAdmin: false,
-        isActive: true
-    },
-    {
-        name: "مريم علي الطبيبة",
-        email: "doctor@test.com",
-        password: "password123",
-        isAdmin: false,
-        isActive: true
-    }
-];
+const regularUsers = [];
 
 async function seedAdminUsers() {
     try {
@@ -83,12 +40,12 @@ async function seedAdminUsers() {
         // Seed admin users
         console.log('👑 Seeding Admin Users:');
         console.log('========================');
-        
+
         for (const userData of adminUsers) {
             try {
                 // Check if user already exists
                 const existingUser = await User.findOne({ email: userData.email });
-                
+
                 if (existingUser) {
                     console.log(`⚠️  Admin user already exists: ${userData.email} (${userData.name})`);
                     skippedCount++;
@@ -120,12 +77,12 @@ async function seedAdminUsers() {
         // Seed regular users
         console.log('\n👤 Seeding Regular Users:');
         console.log('==========================');
-        
+
         for (const userData of regularUsers) {
             try {
                 // Check if user already exists
                 const existingUser = await User.findOne({ email: userData.email });
-                
+
                 if (existingUser) {
                     console.log(`⚠️  Regular user already exists: ${userData.email} (${userData.name})`);
                     skippedCount++;
@@ -168,7 +125,7 @@ async function seedAdminUsers() {
         adminUsers.forEach(user => {
             console.log(`   📧 Email: ${user.email} | 🔒 Password: ${user.password} | 👑 Role: Admin`);
         });
-        
+
         console.log('\nRegular Users (can receive broadcasts):');
         regularUsers.forEach(user => {
             console.log(`   📧 Email: ${user.email} | 🔒 Password: ${user.password} | 👤 Role: User`);
