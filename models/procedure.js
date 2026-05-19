@@ -15,8 +15,6 @@ const procedureSchema = new mongoose.Schema({
     price: {
         type: Number,
         required: true,
-        max: 2000,
-        min: 50
     },
     acceptInsurance: {
         type: Boolean,
