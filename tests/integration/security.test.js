@@ -165,8 +165,8 @@ describe('errors and headers', () => {
 
   it('sends security headers and allows only known origins', async () => {
     const get = (origin) => request(app).get('/api/users/me').set('Origin', origin);
-    const good = await get('https://green-hospital.netlify.app');
-    expect(good.headers['access-control-allow-origin']).toBe('https://green-hospital.netlify.app');
+    const good = await get('https://green-hospital.vercel.app');
+    expect(good.headers['access-control-allow-origin']).toBe('https://green-hospital.vercel.app');
     expect(good.headers).toHaveProperty('strict-transport-security');
     expect(good.headers).not.toHaveProperty('x-powered-by');
     expect((await get('https://evil.example')).headers).not.toHaveProperty('access-control-allow-origin');

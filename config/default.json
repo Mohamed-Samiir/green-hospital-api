@@ -3,6 +3,6 @@
   "jwtPrivateKey": "",
   "jwtExpiresIn": "12h",
   "db": "",
-  "corsOrigins": "http://localhost:4200,https://green-hospital.netlify.app",
+  "corsOrigins": "http://localhost:4200,https://green-hospital.vercel.app",
   "trustProxy": 0
 }
