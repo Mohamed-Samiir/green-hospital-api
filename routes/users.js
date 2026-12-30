@@ -1,4 +1,6 @@
 const auth = require("../middleware/auth");
+const admin = require("../middleware/admin");
+const validateObjectId = require("../middleware/validateObjectId");
 const bcrypt = require("bcrypt");
 const _ = require("lodash");
 const { User, validate } = require("../models/user");
@@ -11,9 +13,9 @@ router.get("/me", auth, async (req, res) => {
   res.send(user);
 });
 
-router.post("/addUser", async (req, res) => {
+router.post("/addUser", [auth, admin], async (req, res) => {
   const { error } = validate(req.body);
-  if (error) return res.status(400).send("يوجد خطأ بالمدخلات");
+  if (error || !req.body.password) return res.status(400).send("يوجد خطأ بالمدخلات");
 
   let user = await User.findOne({ email: req.body.email });
   if (user) return res.status(400).send(createBaseResponse(null, false, 400, 0, error, "المستخدم مضاف بالفعل"));
@@ -23,13 +25,10 @@ router.post("/addUser", async (req, res) => {
   user.password = await bcrypt.hash(user.password, salt);
   await user.save();
 
-  const token = user.generateAuthToken();
-  res
-    .header("x-auth-token", token)
-    .send(createBaseResponse(_.pick(user, ["_id", "name", "email", "isAdmin", "isActive"]), true, 200));
+  res.send(createBaseResponse(_.pick(user, ["_id", "name", "email", "isAdmin", "isActive"]), true, 200));
 });
 
-router.post("/editUser", async (req, res) => {
+router.post("/editUser", [auth, admin], async (req, res) => {
   const { error } = validate(req.body);
   if (error) return res.status(400).send("يوجد خطأ بالمدخلات");
 
@@ -50,26 +49,24 @@ router.post("/editUser", async (req, res) => {
     }
   );
 
-  const token = user.generateAuthToken();
-  res
-    .header("x-auth-token", token)
-    .send(createBaseResponse(_.pick(user, ["_id", "name", "email", "isAdmin", "isActive"]), true, 200));
+  res.send(createBaseResponse(_.pick(user, ["_id", "name", "email", "isAdmin", "isActive"]), true, 200));
 });
 
-router.get("/getUsers", async (req, res) => {
+router.get("/getUsers", [auth, admin], async (req, res) => {
   const users = await User.find()
+    .select("-password")
     .sort("email")
 
   res.send(createBaseResponse(users, true, 200, 1));
 })
 
-router.delete("/deleteUser/:id", async (req, res) => {
+router.delete("/deleteUser/:id", [auth, admin, validateObjectId()], async (req, res) => {
   let user = await User.findOne({ _id: req.params.id });
   if (!user) return res.status(400).send(createBaseResponse(null, false, 400, 0, "error", "المستخدم غير موجود"));
 
   user = await User.findByIdAndDelete(req.params.id);
 
-  res.send(createBaseResponse(user, true, 200, 1, null, null));
+  res.send(createBaseResponse(_.pick(user, ["_id", "name", "email", "isAdmin", "isActive"]), true, 200, 1, null, null));
 });
 
 module.exports = router;

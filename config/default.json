@@ -1,7 +1,8 @@
 {
-  "jwtPrivateKey": "shifa_jwtPrivateKey",
-  "db": "mongodb+srv://msamir:M.samiir123@green-hospital.bmdx0pn.mongodb.net/?appName=green-hospital",
-  "dbAtlas": "mongodb+srv://msamir:M.samiir123@green-hospital.bmdx0pn.mongodb.net/?appName=green-hospital",
   "port": "3900",
-  "requiresAuth": false
+  "jwtPrivateKey": "",
+  "jwtExpiresIn": "12h",
+  "db": "",
+  "corsOrigins": "http://localhost:4200,https://green-hospital.netlify.app",
+  "trustProxy": 0
 }

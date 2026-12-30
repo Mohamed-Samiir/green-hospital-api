@@ -49,11 +49,11 @@ Features:
   ✅ Login credentials display for testing
 
 Test Credentials (after seeding):
-  📧 admin@test.com     🔒 password123  👑 Admin
-  📧 admin2@test.com    🔒 password123  👑 Admin
-  📧 admin3@test.com    🔒 password123  👑 Admin
-  📧 user1@test.com     🔒 password123  👤 User
-  📧 doctor@test.com    🔒 password123  👤 User
+  📧 admin@test.com     🔒 $SEED_ADMIN_PASSWORD  👑 Admin
+  📧 admin2@test.com    🔒 $SEED_ADMIN_PASSWORD  👑 Admin
+  📧 admin3@test.com    🔒 $SEED_ADMIN_PASSWORD  👑 Admin
+  📧 user1@test.com     🔒 $SEED_ADMIN_PASSWORD  👤 User
+  📧 doctor@test.com    🔒 $SEED_ADMIN_PASSWORD  👤 User
 
 Next Steps After Seeding:
   1. Start backend:  npm start
@@ -83,7 +83,7 @@ async function runAllSeeds() {
     console.error('\n❌ Seeding failed:', error.message);
     console.error('\n🔧 Troubleshooting:');
     console.error('   1. Ensure MongoDB is running on localhost:27017');
-    console.error('   2. Check database connection in config/default.json');
+    console.error('   2. Check database connection (MONGODB_URI)');
     console.error('   3. Verify all dependencies are installed: npm install');
     console.error('   4. Check for any network or permission issues');
     process.exit(1);

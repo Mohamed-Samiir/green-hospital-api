@@ -1,19 +1,3 @@
-// const winston = require('winston');
-// require('winston-mongodb');
+// Express 4 does not catch rejected async route handlers. This patch forwards
+// them to middleware/error.js. It must be loaded before any route is defined.
 require('express-async-errors');
-
-module.exports = function () {
-  // winston.exceptions.handle(
-  //   new winston.transports.Console({ colorize: true, prettyPrint: true }),
-  //   new winston.transports.File({ filename: 'uncaughtExceptions.log' }));
-
-  process.on('unhandledRejection', (ex) => {
-    throw ex;
-  });
-
-  // winston.add(winston.transports.File, { filename: 'logfile.log' });
-  // winston.add(winston.transports.MongoDB, { 
-  //   db: 'mongodb://localhost/vidly',
-  //   level: 'info'
-  // });  
-}

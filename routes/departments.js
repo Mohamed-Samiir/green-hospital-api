@@ -55,7 +55,7 @@ router.post("/editDepartment/:id", [auth, admin, validateObjectId()], async (req
         const updatedDepartment = await Department.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
 
         console.log("Updated department:", updatedDepartment);

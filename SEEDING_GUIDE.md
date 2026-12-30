@@ -23,10 +23,10 @@ ng serve
 
 ### 3. Test the Broadcast Messaging System
 1. Open browser: http://localhost:4200
-2. Login with admin credentials: `admin@test.com` / `password123`
+2. Login with admin credentials: `admin@test.com` / `your SEED_ADMIN_PASSWORD`
 3. Navigate to dashboard to see the broadcast messaging panel
 4. Send test broadcast messages
-5. Open another browser window and login with `user1@test.com` / `password123`
+5. Open another browser window and login with `user1@test.com` / `your SEED_ADMIN_PASSWORD`
 6. See real-time message delivery and test marking messages as read
 
 ## 🔑 Test Credentials
@@ -34,18 +34,18 @@ ng serve
 ### Admin Users (Can Send Broadcasts)
 | Email | Password | Name | Role |
 |-------|----------|------|------|
-| admin@test.com | password123 | أحمد محمد الإداري | Admin |
-| admin2@test.com | password123 | فاطمة علي المدير | Admin |
-| admin3@test.com | password123 | محمد سامر الرئيس | Admin |
-| supervisor@test.com | password123 | نور الدين المشرف | Admin |
-| manager@test.com | password123 | ليلى أحمد المسؤول | Admin |
+| admin@test.com | your SEED_ADMIN_PASSWORD | أحمد محمد الإداري | Admin |
+| admin2@test.com | your SEED_ADMIN_PASSWORD | فاطمة علي المدير | Admin |
+| admin3@test.com | your SEED_ADMIN_PASSWORD | محمد سامر الرئيس | Admin |
+| supervisor@test.com | your SEED_ADMIN_PASSWORD | نور الدين المشرف | Admin |
+| manager@test.com | your SEED_ADMIN_PASSWORD | ليلى أحمد المسؤول | Admin |
 
 ### Regular Users (Receive Broadcasts)
 | Email | Password | Name | Role |
 |-------|----------|------|------|
-| user1@test.com | password123 | سارة محمد المستخدم | User |
-| user2@test.com | password123 | خالد أحمد الموظف | User |
-| doctor@test.com | password123 | مريم علي الطبيبة | User |
+| user1@test.com | your SEED_ADMIN_PASSWORD | سارة محمد المستخدم | User |
+| user2@test.com | your SEED_ADMIN_PASSWORD | خالد أحمد الموظف | User |
+| doctor@test.com | your SEED_ADMIN_PASSWORD | مريم علي الطبيبة | User |
 
 ## 🧪 Testing Scenarios
 
@@ -107,7 +107,7 @@ netstat -an | findstr :3900
 npm install
 
 # Check configuration
-cat config/default.json
+cat .env
 ```
 
 ### Frontend Server Issues
@@ -140,7 +140,7 @@ mongo shifa-db --eval "db.users.countDocuments({isAdmin: false, email: /test.com
 ```bash
 # Test authentication (should return user data)
 curl -X POST -H "Content-Type: application/json" \
-  -d '{"email":"admin@test.com","password":"password123"}' \
+  -d '{"email":"admin@test.com","password":"your SEED_ADMIN_PASSWORD"}' \
   http://localhost:3900/api/auth
 
 # Test broadcast endpoint (should require authentication)
@@ -181,7 +181,7 @@ mongo shifa-db --eval "db.broadcastmessages.deleteMany({})"
 ## 🔐 Security Notes
 
 - **Test Environment Only**: These credentials are for development/testing
-- **Weak Passwords**: All users use "password123" for easy testing
+- **Password**: Taken from the `SEED_ADMIN_PASSWORD` environment variable (at least 12 characters)
 - **Production Warning**: Never use these credentials in production
 - **Password Hashing**: All passwords are properly hashed with bcrypt
 

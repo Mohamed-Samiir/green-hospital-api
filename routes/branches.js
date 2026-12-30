@@ -70,7 +70,7 @@ router.post("/editBranch/:id", [auth, admin, validateObjectId()], async (req, re
                 name: req.body.name,
                 address: req.body.address
             },
-            { new: true }
+            { returnDocument: 'after' }
         );
 
         res.send(createBaseResponse(branch, true, 200, 0, null, "تم تعديل الفرع بنجاح"));

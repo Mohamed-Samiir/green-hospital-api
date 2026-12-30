@@ -1,5 +1,4 @@
 {
-  "jwtPrivateKey": "shifa_jwtPrivateKey",
-  "db": "mongodb://localhost:27017/shifa-test-db",
-  "dbAtlas": "mongodb+srv://msamir:M.samiir123@green-hospital.bmdx0pn.mongodb.net/?appName=green-hospital"
+  "jwtPrivateKey": "test-only-key-not-used-anywhere-real-0123456789",
+  "db": "mongodb://127.0.0.1:27017/shifa-test-db"
 }

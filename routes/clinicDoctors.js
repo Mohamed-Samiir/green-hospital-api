@@ -64,7 +64,7 @@ router.post("/editClinicDoctor/:id", [auth, admin, validateObjectId()], async (r
         clinicDoctor = await ClinicDoctor.findByIdAndUpdate(
             req.params.id,
             updateData,
-            { new: true } // Return the updated document
+            { returnDocument: 'after' } // Return the updated document
         );
 
         res.send(createBaseResponse(clinicDoctor, true, 200, 0, null, "تم تعديل الطبيب بنجاح"));

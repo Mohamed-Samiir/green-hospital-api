@@ -7,6 +7,7 @@ const _ = require("lodash");
 const express = require("express");
 const router = express.Router();
 const validateObjectId = require("../middleware/validateObjectId");
+const { ADMINS_ROOM } = require("../startup/socket");
 
 // Send broadcast message (admin only)
 router.post("/send", [auth, admin], async (req, res) => {
@@ -97,7 +98,7 @@ router.post("/markAsRead/:messageId", [auth, validateObjectId('messageId')], asy
         // Emit to admin users that message was read
         const io = req.app.get('io');
         if (io) {
-            io.emit('messageRead', {
+            io.to(ADMINS_ROOM).emit('messageRead', {
                 messageId: message._id,
                 userEmail: user.email,
                 userName: user.name,

@@ -1,10 +1,8 @@
-// const winston = require('winston');
 const mongoose = require('mongoose');
 const config = require('config');
 
-module.exports = function () {
-  const db = config.get('db');
-  console.log(db);
-  mongoose.connect(db)
-    .then(() => console.log(`Connected to ${db}...`));
+// Never log the connection string: it contains the database password.
+module.exports = async function () {
+  await mongoose.connect(config.get('db'));
+  console.log('Connected to MongoDB.');
 }

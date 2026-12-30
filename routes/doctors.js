@@ -85,7 +85,7 @@ router.delete("/deleteDoctor/:id", [auth, admin, validateObjectId()], async (req
 });
 
 //get Doctor by Id
-router.get("/getDoctorById", async (req, res) => {
+router.get("/getDoctorById", auth, async (req, res) => {
     const doctors = await Doctor.find()
         .populate('specialization', "name -_id")
         .sort("name")

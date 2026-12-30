@@ -6,18 +6,21 @@ const createBaseResponse = require('../startup/baseResponse')
 const mongoose = require('mongoose');
 const express = require('express');
 const router = express.Router();
+const loginLimiter = require('../middleware/loginLimiter');
 
-router.post('/', async (req, res) => {
+// Compared against when the email is unknown, so response time does not reveal
+// which accounts exist.
+const DUMMY_HASH = bcrypt.hashSync('no-such-user', 10);
+
+router.post('/', loginLimiter, async (req, res) => {
   const { error } = validate(req.body);
   if (error) return res.status(400).send("يوجد خطأ بالمدخلات");
 
   let user = await User.findOne({ email: req.body.email });
-  if (!user) return res.status(400).send('بريد إلكتروني أو كلمة سر غير صحيحة');
+  const validPassword = await bcrypt.compare(req.body.password, user ? user.password : DUMMY_HASH);
+  if (!user || !validPassword) return res.status(400).send('بريد إلكتروني أو كلمة سر غير صحيحة');
 
-
-  const validPassword = await bcrypt.compare(req.body.password, user.password);
-  // console.log(req.body.password, user.password);
-  if (!validPassword) return res.status(400).send('بريد إلكتروني أو كلمة سر غير صحيحة');
+  if (user.isActive === false) return res.status(403).send('الحساب غير مفعل');
 
   const token = user.generateAuthToken();
   let response = createBaseResponse(

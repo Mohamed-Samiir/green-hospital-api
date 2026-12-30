@@ -8,14 +8,14 @@ const adminUsers = [
     {
         name: "حسن صبري",
         email: "hassan@admin.com",
-        password: "password123",
+        password: process.env.SEED_ADMIN_PASSWORD,
         isAdmin: true,
         isActive: true
     },
     {
         name: "محمد سمير",
         email: "samir@owner.com",
-        password: "password123",
+        password: process.env.SEED_ADMIN_PASSWORD,
         isAdmin: true,
         isActive: true
     },
@@ -24,11 +24,22 @@ const adminUsers = [
 // Regular users for testing (non-admin)
 const regularUsers = [];
 
+// Seeded accounts are admins, so refuse weak passwords and remote databases.
+function assertSafeToSeed(db) {
+    const password = process.env.SEED_ADMIN_PASSWORD || '';
+    if (password.length < 12)
+        throw new Error('Set SEED_ADMIN_PASSWORD to at least 12 characters.');
+    const isLocal = /^mongodb:\/\/([^@/]*@)?(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(db);
+    if (!isLocal && process.env.SEED_ALLOW_REMOTE !== 'true')
+        throw new Error('Refusing to seed a remote database. Set SEED_ALLOW_REMOTE=true to override.');
+}
+
 async function seedAdminUsers() {
     try {
         // Connect to MongoDB
         const db = config.get('db');
-        console.log(`🔗 Connecting to database: ${db}`);
+        assertSafeToSeed(db);
+        console.log('🔗 Connecting to database...');
         await mongoose.connect(db);
         console.log('✅ Connected to MongoDB successfully');
 
@@ -123,12 +134,12 @@ async function seedAdminUsers() {
         console.log('==================================');
         console.log('Admin Users (can send broadcasts):');
         adminUsers.forEach(user => {
-            console.log(`   📧 Email: ${user.email} | 🔒 Password: ${user.password} | 👑 Role: Admin`);
+            console.log(`   📧 Email: ${user.email} | 👑 Role: Admin`);
         });
 
         console.log('\nRegular Users (can receive broadcasts):');
         regularUsers.forEach(user => {
-            console.log(`   📧 Email: ${user.email} | 🔒 Password: ${user.password} | 👤 Role: User`);
+            console.log(`   📧 Email: ${user.email} | 👤 Role: User`);
         });
 
         console.log('\n🎯 Next Steps:');
@@ -142,13 +153,13 @@ async function seedAdminUsers() {
         console.log('\n🚀 Seeding completed successfully!');
 
     } catch (error) {
-        console.error('❌ Error during seeding process:', error);
-        process.exit(1);
+        console.error('❌ Error during seeding process:', error.message);
+        process.exitCode = 1;
     } finally {
         // Close database connection
         await mongoose.connection.close();
         console.log('🔌 Database connection closed');
-        process.exit(0);
+        process.exit();
     }
 }
 
@@ -157,4 +168,4 @@ if (require.main === module) {
     seedAdminUsers();
 }
 
-module.exports = { seedAdminUsers, adminUsers, regularUsers };
+module.exports = { seedAdminUsers, assertSafeToSeed, adminUsers, regularUsers };

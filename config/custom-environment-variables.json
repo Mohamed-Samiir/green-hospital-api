@@ -1,0 +1,8 @@
+{
+  "port": "PORT",
+  "jwtPrivateKey": "JWT_PRIVATE_KEY",
+  "jwtExpiresIn": "JWT_EXPIRES_IN",
+  "db": "MONGODB_URI",
+  "corsOrigins": "CORS_ORIGINS",
+  "trustProxy": "TRUST_PROXY"
+}

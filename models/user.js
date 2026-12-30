@@ -35,7 +35,8 @@ userSchema.methods.generateAuthToken = function () {
       email: this.email,
       isAdmin: this.isAdmin,
     },
-    config.get("jwtPrivateKey")
+    config.get("jwtPrivateKey"),
+    { algorithm: "HS256", expiresIn: config.get("jwtExpiresIn") }
   );
   return token;
 };
@@ -56,7 +57,7 @@ function validateUser(user) {
     password: Joi.string()
       .optional()
       .allow(null)
-      .min(5)
+      .min(8)
       .max(255)
       .required(),
     isActive: Joi.boolean()

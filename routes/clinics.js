@@ -175,7 +175,7 @@ router.post("/editClinic/:id", [auth, admin, validateObjectId()], async (req, re
         const updatedClinic = await Clinic.findByIdAndUpdate(
             req.params.id,
             { name: req.body.name },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
 
         console.log("Updated clinic:", updatedClinic);

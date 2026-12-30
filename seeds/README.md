@@ -49,18 +49,18 @@ node seeds/adminUsers.js
 ### Admin Users (Broadcast Messaging Privileges)
 | Name | Email | Password | Role | Status |
 |------|-------|----------|------|--------|
-| أحمد محمد الإداري | admin@test.com | password123 | Admin | Active |
-| فاطمة علي المدير | admin2@test.com | password123 | Admin | Active |
-| محمد سامر الرئيس | admin3@test.com | password123 | Admin | Active |
-| نور الدين المشرف | supervisor@test.com | password123 | Admin | Active |
-| ليلى أحمد المسؤول | manager@test.com | password123 | Admin | Active |
+| أحمد محمد الإداري | admin@test.com | your SEED_ADMIN_PASSWORD | Admin | Active |
+| فاطمة علي المدير | admin2@test.com | your SEED_ADMIN_PASSWORD | Admin | Active |
+| محمد سامر الرئيس | admin3@test.com | your SEED_ADMIN_PASSWORD | Admin | Active |
+| نور الدين المشرف | supervisor@test.com | your SEED_ADMIN_PASSWORD | Admin | Active |
+| ليلى أحمد المسؤول | manager@test.com | your SEED_ADMIN_PASSWORD | Admin | Active |
 
 ### Regular Users (Message Recipients)
 | Name | Email | Password | Role | Status |
 |------|-------|----------|------|--------|
-| سارة محمد المستخدم | user1@test.com | password123 | User | Active |
-| خالد أحمد الموظف | user2@test.com | password123 | User | Active |
-| مريم علي الطبيبة | doctor@test.com | password123 | User | Active |
+| سارة محمد المستخدم | user1@test.com | your SEED_ADMIN_PASSWORD | User | Active |
+| خالد أحمد الموظف | user2@test.com | your SEED_ADMIN_PASSWORD | User | Active |
+| مريم علي الطبيبة | doctor@test.com | your SEED_ADMIN_PASSWORD | User | Active |
 
 ## 🔧 Prerequisites
 
@@ -81,12 +81,8 @@ npm install
 ```
 
 ### 3. Configuration
-Verify database connection in `config/default.json`:
-```json
-{
-  "db": "mongodb://localhost:27017/shifa-db"
-}
-```
+Copy `.env.example` to `.env`, then set `MONGODB_URI`, `JWT_PRIVATE_KEY` and `SEED_ADMIN_PASSWORD`.
+Seeding a non-local database is refused unless `SEED_ALLOW_REMOTE=true`.
 
 ## 🧪 Testing the Broadcast Messaging System
 
@@ -103,14 +99,14 @@ ng serve
 
 ### 2. Test Admin Broadcasting
 1. Navigate to: http://localhost:4200
-2. Login with admin credentials (e.g., admin@test.com / password123)
+2. Login with admin credentials (e.g., admin@test.com / your SEED_ADMIN_PASSWORD)
 3. Access the dashboard to see the broadcast messaging panel
 4. Send test broadcast messages
 5. View message readers and manage broadcast history
 
 ### 3. Test User Message Reception
 1. Open a new browser window/tab (or incognito mode)
-2. Login with regular user credentials (e.g., user1@test.com / password123)
+2. Login with regular user credentials (e.g., user1@test.com / your SEED_ADMIN_PASSWORD)
 3. Navigate to dashboard to see received broadcast messages
 4. Mark messages as read and test real-time updates
 
@@ -162,7 +158,7 @@ The seeded users comply with the User model schema:
 ## 🔐 Security Notes
 
 - **Test Environment Only**: These seeds are for development/testing only
-- **Weak Passwords**: All users use "password123" for easy testing
+- **Password**: Taken from the `SEED_ADMIN_PASSWORD` environment variable (at least 12 characters)
 - **Production Warning**: Never use these credentials in production
 - **Password Hashing**: Passwords are properly hashed with bcrypt + salt
 
