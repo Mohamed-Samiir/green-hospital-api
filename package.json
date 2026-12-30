@@ -9,7 +9,7 @@
     "test": "jest --watchAll --verbose"
   },
   "engines": {
-    "node": "18.19.0"
+    "node": "24.x"
   },
   "keywords": [],
   "author": "",
