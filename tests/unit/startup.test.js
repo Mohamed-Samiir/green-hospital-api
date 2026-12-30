@@ -53,3 +53,20 @@ it('leaves index.js as the only file a host can pick as the Express entry', () =
   expect(candidates).toEqual(['index.js']);
   expect(fs.readFileSync(path.join(root, 'index.js'), 'utf8')).toMatch(/require\(["']express["']\)/);
 });
+
+it('lets a host that loads index.js as a module start the server itself', () => {
+  const launcher = `
+    const server = require('./index.js');
+    if (server.listening) throw new Error('already listening');
+    server.listen(0, '127.0.0.1', async () => {
+      const res = await fetch('http://127.0.0.1:' + server.address().port + '/api/branches/getBranches');
+      console.log('status', res.status);
+      process.exit(0);
+    });`;
+  const result = spawnSync(process.execPath, ['-e', launcher], {
+    cwd: root, encoding: 'utf8', timeout: 20000,
+    env: { PATH: process.env.PATH, NODE_ENV: 'production', JWT_PRIVATE_KEY: 'x'.repeat(64), MONGODB_URI: 'mongodb://127.0.0.1:1/x' }
+  });
+  expect(result.stderr).not.toContain('ERR_SERVER_ALREADY_LISTEN');
+  expect(result.stdout).toContain('status 401');
+}, 30000);

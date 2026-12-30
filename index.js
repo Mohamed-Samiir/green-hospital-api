@@ -20,7 +20,11 @@ require("./startup/db")().catch((ex) => {
   process.exit(1);
 });
 
-const port = config.get("port");
-server.listen(port, () => console.log(`Listening on port ${port}...`));
+// Vercel loads this file as a module and calls listen on the exported server
+// itself. Listening here as well would make that second call fail.
+if (require.main === module) {
+  const port = config.get("port");
+  server.listen(port, () => console.log(`Listening on port ${port}...`));
+}
 
 module.exports = server;
