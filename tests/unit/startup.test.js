@@ -45,3 +45,11 @@ describe('seeding', () => {
     expect(() => assertSafeToSeed('mongodb://localhost.evil.example/x')).toThrow('remote');
   });
 });
+
+it('leaves index.js as the only file a host can pick as the Express entry', () => {
+  const fs = require('fs');
+  const candidates = ['', 'src/'].flatMap(dir => ['app', 'index', 'server'].map(name => `${dir}${name}.js`))
+    .filter(file => fs.existsSync(path.join(root, file)));
+  expect(candidates).toEqual(['index.js']);
+  expect(fs.readFileSync(path.join(root, 'index.js'), 'utf8')).toMatch(/require\(["']express["']\)/);
+});

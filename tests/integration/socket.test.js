@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const config = require('config');
 const request = require('supertest');
 const { io: connect } = require('socket.io-client');
-const app = require('../../app');
+const app = require('../helpers/app');
 const attachSocket = require('../../startup/socket');
 const db = require('../helpers/db');
 

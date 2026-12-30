@@ -1,7 +1,7 @@
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const config = require('config');
-const app = require('../../app');
+const app = require('../helpers/app');
 const db = require('../helpers/db');
 const { User } = require('../../models/user');
 const { Shortcut } = require('../../models/shortcut');

@@ -1,8 +1,17 @@
+// Hosts such as Vercel start the first root file named app, index or server that
+// loads Express. Keep this the only one, or the database and sockets never start.
+const express = require("express");
 const http = require("http");
+const path = require("path");
+
+// The explicit path also tells Vercel to ship the config folder, which it would
+// otherwise leave out. Must be set before "config" is first loaded.
+process.env.NODE_CONFIG_DIR ||= path.join(__dirname, "config");
 const config = require("config");
 
 require("./startup/config")();
-const app = require("./app");
+const app = express();
+require("./startup/app")(app);
 const server = http.createServer(app);
 require("./startup/socket")(server, app);
 
