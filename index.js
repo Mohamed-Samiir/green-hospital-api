@@ -15,14 +15,15 @@ require("./startup/app")(app);
 const server = http.createServer(app);
 require("./startup/socket")(server, app);
 
-require("./startup/db")().catch((ex) => {
-  console.error("Could not connect to MongoDB:", ex.message);
-  process.exit(1);
-});
-
 // Vercel loads this file as a module and calls listen on the exported server
 // itself. Listening here as well would make that second call fail.
 if (require.main === module) {
+  // An always-on server should fail at launch if the database is unreachable.
+  require("./startup/db")().catch((ex) => {
+    console.error("Could not connect to MongoDB:", ex.message);
+    process.exit(1);
+  });
+
   const port = config.get("port");
   server.listen(port, () => console.log(`Listening on port ${port}...`));
 }

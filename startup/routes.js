@@ -11,10 +11,12 @@ const procedures = require('../routes/procedures')
 const departments = require('../routes/departments')
 const branches = require('../routes/branches')
 const broadcasts = require('../routes/broadcasts')
+const database = require('../middleware/database');
 const error = require('../middleware/error');
 
 module.exports = function (app) {
   app.use(express.json());
+  app.use('/api', database);
   app.use('/api/users', users);
   app.use('/api/specializations', specializations);
   app.use('/api/doctors', doctors);

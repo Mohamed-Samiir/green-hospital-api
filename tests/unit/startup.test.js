@@ -59,14 +59,20 @@ it('lets a host that loads index.js as a module start the server itself', () => 
     const server = require('./index.js');
     if (server.listening) throw new Error('already listening');
     server.listen(0, '127.0.0.1', async () => {
-      const res = await fetch('http://127.0.0.1:' + server.address().port + '/api/branches/getBranches');
-      console.log('status', res.status);
+      const url = 'http://127.0.0.1:' + server.address().port + '/api/branches/getBranches';
+      const headers = { origin: 'https://green-hospital.vercel.app' };
+      for (let i = 0; i < 2; i++) {
+        const res = await fetch(url, { headers });
+        console.log('status', res.status, res.headers.get('access-control-allow-origin'));
+      }
       process.exit(0);
     });`;
   const result = spawnSync(process.execPath, ['-e', launcher], {
-    cwd: root, encoding: 'utf8', timeout: 20000,
-    env: { PATH: process.env.PATH, NODE_ENV: 'production', JWT_PRIVATE_KEY: 'x'.repeat(64), MONGODB_URI: 'mongodb://127.0.0.1:1/x' }
+    cwd: root, encoding: 'utf8', timeout: 30000,
+    env: { PATH: process.env.PATH, NODE_ENV: 'production', JWT_PRIVATE_KEY: 'x'.repeat(64), MONGODB_URI: 'mongodb://someone:hunter2secret@127.0.0.1:1/x' }
   });
   expect(result.stderr).not.toContain('ERR_SERVER_ALREADY_LISTEN');
-  expect(result.stdout).toContain('status 401');
-}, 30000);
+  // With the database down it answers, with CORS headers, and stays alive.
+  expect(result.stdout.match(/status 503 https:\/\/green-hospital\.vercel\.app/g)).toHaveLength(2);
+  expect(result.stdout + result.stderr).not.toContain('hunter2secret');
+}, 40000);
